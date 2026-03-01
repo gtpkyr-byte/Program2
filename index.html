@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arduino Clase Interactiva · 60 min</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>⚡ Arduino Clase Interactiva</h1>
+    <div class="top-actions">
+      <button id="studentModeBtn" class="chip active">Modo estudiante</button>
+      <button id="teacherModeBtn" class="chip">Modo docente</button>
+      <button id="resetProgressBtn" class="chip danger hidden">Reiniciar progreso</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel missions-panel">
+      <h2>Misiones</h2>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressText">0%</span>
+          <span id="pointsText">0 pts</span>
+        </div>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+      </div>
+      <ul id="missionList"></ul>
+      <div class="badges">
+        <h3>Insignias</h3>
+        <div id="badgesContainer"></div>
+      </div>
+    </section>
+
+    <section class="panel editor-panel">
+      <div class="panel-title-row">
+        <h2 id="missionTitle">Misión</h2>
+        <span id="missionTime" class="time-pill"></span>
+      </div>
+      <p id="missionObjective" class="mission-objective"></p>
+      <div id="quizContainer" class="quiz hidden"></div>
+      <label class="label">Editor (subconjunto Arduino para practicar)</label>
+      <textarea id="codeEditor" spellcheck="false"></textarea>
+      <div class="editor-actions">
+        <button id="runBtn" class="primary">▶ Ejecutar / Probar</button>
+        <button id="hintBtn">Ver pista</button>
+        <button id="explainBtn">Mostrar explicación</button>
+        <button id="nextBtn" class="success">Siguiente misión</button>
+      </div>
+    </section>
+
+    <section class="panel feedback-panel">
+      <h2>Qué significa esto</h2>
+      <div id="lineExplain" class="explain-box">Selecciona una misión y prueba el código para ver explicaciones simples por línea.</div>
+
+      <h3>Checklist</h3>
+      <ul id="checklist"></ul>
+
+      <h3>Feedback</h3>
+      <div id="feedback" class="feedback">Escribe y presiona “Ejecutar / Probar”.</div>
+
+      <h3>Simulador visual</h3>
+      <div class="simulator">
+        <div class="board-title">Arduino UNO (simulación por reglas)</div>
+        <div class="led-row">
+          <div class="led-box"><span>LED 13</span><div id="led13" class="led"></div></div>
+          <div class="led-box"><span>LED 12</span><div id="led12" class="led yellow"></div></div>
+          <div class="led-box"><span>LED 11</span><div id="led11" class="led green"></div></div>
+        </div>
+        <button id="simButton" class="sim-btn">Botón digital (pin 2): NO presionado</button>
+        <div id="simStatus" class="sim-status">Esperando ejecución...</div>
+      </div>
+      <p class="note">Soporta patrones: <code>setup()</code>, <code>loop()</code>, <code>pinMode</code>, <code>digitalWrite</code>, <code>digitalRead</code>, <code>delay</code>, y bonus de <code>analogWrite</code> para brillo.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
